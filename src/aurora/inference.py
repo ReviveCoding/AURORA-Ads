@@ -59,10 +59,7 @@ def paired_cluster_estimate(unit_ids: list[str], candidate: np.ndarray, baseline
     strata = strata if strata is not None else ["all"] * len(unit_ids)
     if len(strata) != len(unit_ids) or not all(isinstance(item, str) and item for item in strata):
         raise ValueError("Explicit stratum identity per whole unit required")
-    positions: dict[str, list[int]] = {}
-    for index, name in enumerate(strata):
-        positions.setdefault(name, []).append(index)
-    groups = [positions[name] for name in sorted(positions)]
+    groups = [np.flatnonzero(np.asarray(strata) == name) for name in sorted(set(strata))]
     if any(len(group) < 2 for group in groups):
         raise ValueError("Cannot estimate within-stratum uncertainty with one independent unit")
     random = np.random.default_rng(seed)

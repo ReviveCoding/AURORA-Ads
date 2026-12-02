@@ -25,14 +25,18 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parents[1]
 GIB = 1024 ** 3
+WINDOWS_RESERVED_NAMES = frozenset({
+    "CON", "PRN", "AUX", "NUL",
+    *(f"COM{i}" for i in range(1, 10)),
+    *(f"LPT{i}" for i in range(1, 10)),
+})
 
 
 def safe_relative(value: str) -> Path:
     if not isinstance(value,str) or not value or any(ord(ch)<32 for ch in value):
         raise ValueError('Invalid relative path')
     raw=value.split('/')
-    reserved={'CON','PRN','AUX','NUL',*(f'COM{i}' for i in range(1,10)),*(f'LPT{i}' for i in range(1,10))}
-    if any(part in {'','.','..'} or part.endswith((' ','.')) or part.split('.')[0].upper() in reserved for part in raw):
+    if any(part in {'','.','..'} or part.endswith((' ','.')) or part.split('.')[0].upper() in WINDOWS_RESERVED_NAMES for part in raw):
         raise ValueError('Unsafe or nonportable relative path')
     if any(ch in value for ch in ('\\',':','*','?','<','>','|','"')):
         raise ValueError('Unsafe path characters')
