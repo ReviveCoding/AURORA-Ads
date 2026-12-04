@@ -14,15 +14,22 @@ def dr_scores(y, treatment, propensity, mu0, mu1):
     return v0, v1
 
 
+def encode_clusters(groups):
+    unique, index = np.unique(np.asarray(groups), return_inverse=True)
+    return index, len(unique)
+
+
 def cluster_mean(values, groups):
+    return cluster_mean_encoded(values, encode_clusters(groups))
+
+
+def cluster_mean_encoded(values, clusters):
+    index, g = clusters
     values = np.asarray(values, dtype=np.float64)
-    groups = np.asarray(groups)
-    if not len(values) or len(values) != len(groups) or not np.isfinite(values).all():
+    if not len(values) or len(values) != len(index) or not np.isfinite(values).all():
         raise ValueError("Invalid cluster observations")
-    unique, index = np.unique(groups, return_inverse=True)
     estimate = float(values.mean())
     sums = np.bincount(index, weights=values - estimate)
-    g = len(unique)
     se = float(np.sqrt(g / (g - 1) * np.dot(sums, sums)) / len(values)) if g > 1 else None
     half = float(t.ppf(.975, g - 1) * se) if se is not None else None
     return {"estimate": estimate, "ci95": [estimate - half, estimate + half] if half is not None else None, "se": se, "n_rows": len(values), "n_profile_clusters": g, "uncertainty_method": "exact-profile cluster sandwich t; independent-profile assumption, not identified users"}

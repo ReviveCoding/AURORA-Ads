@@ -19,7 +19,7 @@ import xgboost as xgb
 from sklearn.linear_model import SGDClassifier
 
 from aurora.artifacts import atomic_json, digest
-from aurora.causal import cluster_mean
+from aurora.causal import cluster_mean_encoded, encode_clusters
 from aurora.prediction import calibrate, categorical_frame, fit_calibrator, hashed_features, neural_model, neural_probability, proper_scores
 from aurora.resources import check_gpu_room, cuda_lease, telemetry
 from aurora.studies import Study, metric_record
@@ -196,10 +196,18 @@ def main():
             records = []
             comparisons = {}
             conventional = min([recipe for recipe in freeze["candidates"] if recipe["family"] in {"prior", "hashed_logistic", "xgboost_cuda"}], key=lambda recipe: recipe["selected_logloss"])["id"]
+            user_clusters = encode_clusters(groups[final])
+            time_clusters = encode_clusters(time_blocks[final])
             for recipe in freeze["candidates"]:
                 identifier = recipe["id"]
-                comparison = cluster_mean(losses[identifier] - losses[baseline], groups[final])
-                comparisons[identifier] = comparison | {"native_time20block_sensitivity": cluster_mean(losses[identifier] - losses[baseline], time_blocks[final]), "paired_vs_development_selected_conventional": cluster_mean(losses[identifier] - losses[conventional], groups[final]), "conventional_time_block_sensitivity": cluster_mean(losses[identifier] - losses[conventional], time_blocks[final])}
+                vs_prior = losses[identifier] - losses[baseline]
+                vs_conventional = losses[identifier] - losses[conventional]
+                comparison = cluster_mean_encoded(vs_prior, user_clusters)
+                comparisons[identifier] = comparison | {
+                    "native_time20block_sensitivity": cluster_mean_encoded(vs_prior, time_clusters),
+                    "paired_vs_development_selected_conventional": cluster_mean_encoded(vs_conventional, user_clusters),
+                    "conventional_time_block_sensitivity": cluster_mean_encoded(vs_conventional, time_clusters),
+                }
                 records.append(metric_record(domain="R1", population="Admitted Criteo attribution; native-time final[80%,100%] selected impressions; natural prevalence", estimand="recorded_impression_click_prediction", comparison="frozen_candidate_vs_prior", candidate=identifier, baseline=baseline, metric="logloss", estimate=results[identifier]["logloss"], difference=comparison["estimate"], unit="nats per impression", horizon="recorded impression click; source reporting availability unspecified", n=comparison["n_profile_clusters"], independent_unit="uid cluster; unknown cross-user campaign dependence", uncertainty=comparison["uncertainty_method"].replace("exact-profile", "source uid"), source_hashes=source_hashes, config_hash=digest(ROOT / "config/contract.json"), model_id=recipe["model_sha256"] + "+" + recipe["calibrator_sha256"], limitations=["Benchmark replication only; no virgin external confirmation", "No production or incremental value interpretation", "Shared campaign/time dependence beyond uid clustering may widen uncertainty", "Finite unequal optimization exposure disclosed", "No R1×R3 calibrated-probability product"]))
             report = {"status": "EXECUTED", "scientific_outcome": "NOT_ESTABLISHED", "freeze_sha256": digest(freeze_path), "selected_on_development": freeze["selected"], "development_selected_conventional": conventional, "final_results": results, "paired_logloss_vs_prior": comparisons, "immutable_predictions": prediction_artifacts, "records": records, "no_reselection": True, "final_scope": "Frozen internal temporal benchmark replication; not external unseen-data claim", "secondary_reliability_implementation_fix": "Use contiguous linspace edges, replacing floating-point lower+.1 overlaps; development-selected proper logloss and calibration unaffected; before final scoring", "telemetry_end": telemetry()}
             artifact = study.finish("E15_R1", report, "model", capabilities={"R1_FROZEN_CONFIRMATION": True})
