@@ -42,19 +42,41 @@ def estimate_with_clusters(actions, reward, propensity, target, prediction, clus
     intervals condition on the realized partition/population and fixed models.
     With too few clusters these remain explicitly underpowered diagnostics.
     """
-    actions = np.asarray(actions, dtype=int)
+    actions = np.asarray(actions)
+    if actions.ndim != 1 or actions.dtype.kind not in "iuf" or not np.isfinite(actions).all():
+        raise ValueError("Expected a finite, numeric action vector")
+    target = np.asarray(target, dtype=float)
+    prediction = np.asarray(prediction, dtype=float)
+    if (target.ndim != 2 or np.any(actions < 0) or np.any(actions >= target.shape[1])
+            or np.any(actions != np.floor(actions))):
+        raise ValueError("Invalid executed action")
+    actions = actions.astype(int)
     reward = np.asarray(reward, dtype=float)
     propensity = np.asarray(propensity, dtype=float)
-    clusters = np.asarray(clusters)
+    # Object conversion retains missing values alongside string calendar IDs.
+    clusters = np.asarray(clusters, dtype=object)
+    if clusters.shape != actions.shape:
+        raise ValueError("One cluster ID per action required")
+    for group in clusters:
+        try:
+            if group is None or group != group or (isinstance(group, str) and not group.strip()):
+                raise ValueError("Missing cluster ID")
+            if isinstance(group, (float, np.floating)) and not np.isfinite(group):
+                raise ValueError("Non-finite cluster ID")
+        except TypeError as error:
+            raise ValueError("Invalid cluster ID") from error
     raw = asdict(fixed_policy_ope(actions, reward, propensity, target, prediction))
     weights = target[np.arange(len(actions)), actions] / propensity
     if clip is not None:
-        if clip <= 0:
+        if not np.isfinite(clip) or clip <= 0:
             raise ValueError("Positive clipping bound required")
         weights = np.minimum(weights, clip)
     dm = np.sum(target * prediction, axis=1)
     rows = {"dm": dm, "ips": weights * reward, "dr": dm + weights * (reward - prediction[np.arange(len(actions)), actions])}
-    ids = np.unique(clusters)
+    try:
+        ids = np.unique(clusters)
+    except TypeError as error:
+        raise ValueError("Cluster IDs must be comparable") from error
     output = {"estimates": raw, "weight_quantiles": np.quantile(weights, [0, .5, .9, .99, 1]).tolist(), "clusters": int(len(ids)), "clip": clip, "intervals": {}, "scientific_outcome": "UNDERPOWERED" if len(ids) < 20 else "NOT_ESTABLISHED", "independent_unit": "UTC calendar-day cluster (serial-dependence assumption; not proven independent users)"}
     output["estimates"].update(ips=float(rows["ips"].mean()), dr=float(rows["dr"].mean()), snips=float(np.dot(weights, reward) / weights.sum()), ess=float(weights.sum()**2 / np.dot(weights, weights)), max_weight=float(weights.max()))
     for name, values in rows.items():
