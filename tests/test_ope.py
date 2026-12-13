@@ -38,3 +38,18 @@ class OPEStudyTests(unittest.TestCase):
         features = reward_features(context, np.array([0, 1]))
         self.assertEqual(features.shape, (2, 4096))
         self.assertGreater((features[0] != features[1]).nnz, 0)
+
+    def test_malformed_cluster_or_action_rejected_before_estimation(self):
+        def estimate(actions, clusters):
+            return estimate_with_clusters(
+                actions, [1, 0], [.5, .5], [[.9, .1], [.2, .8]], np.zeros((2, 2)), clusters
+            )
+
+        for actions in ([.8, 1], [-1, 1], [0, 2], [np.nan, 1], [[0], [1]]):
+            with self.subTest(actions=actions), self.assertRaises(ValueError):
+                estimate(actions, [0, 1])
+        for groups in ([0], [[0], [1]], [0, np.nan], ["day", np.nan], [1, None], ["", "day"]):
+            with self.subTest(groups=groups), self.assertRaises(ValueError):
+                estimate([0, 1], groups)
+        result = estimate([0., 1.], ["day1", "day2"])
+        self.assertAlmostEqual(result["intervals"]["ips"]["se"], .9)
