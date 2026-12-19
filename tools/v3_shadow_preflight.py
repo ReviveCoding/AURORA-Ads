@@ -2,7 +2,7 @@ from __future__ import annotations
 import hashlib, json, time
 from pathlib import Path
 
-ROOT = Path("/mnt/c/Users/bjw-0/Downloads/AURORA-Ads")
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports" / "extension_v5_continuation_v3_shadow"
 OUT.mkdir(parents=True, exist_ok=True)
 

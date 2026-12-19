@@ -1,10 +1,10 @@
 #requires -Version 7.0
-<# Prepare the declared WSL runtime, then open native interactive Codex without an initial prompt.
-   No package installation, downloads, GPU workloads, global configuration edits, or ad actions. #>
+# Prepare the WSL runtime without installing dependencies or starting a workload.
 [CmdletBinding()]
 param(
-    [string]$RepoRoot = 'C:\Users\bjw-0\Downloads\AURORA-Ads',
+    [string]$RepoRoot = $PSScriptRoot,
     [string]$Distribution = 'Ubuntu-22.04',
+    # Retained for existing automation. This launcher only prepares the runtime.
     [switch]$PrepareOnly
 )
 Set-StrictMode -Version Latest
@@ -28,20 +28,13 @@ function Assert-NoReparse([string]$Path) {
 
 if (-not $IsWindows) { throw 'Run this launcher in PowerShell 7 on Windows.' }
 $RepoRoot = [System.IO.Path]::GetFullPath($RepoRoot)
-if ($RepoRoot -ne 'C:\Users\bjw-0\Downloads\AURORA-Ads') {
-    throw 'This design is pinned to C:\Users\bjw-0\Downloads\AURORA-Ads.'
+if ($RepoRoot -ne [System.IO.Path]::GetFullPath($PSScriptRoot)) {
+    throw 'RepoRoot must match the directory containing this launcher.'
 }
 Assert-NoReparse $RepoRoot
 if (-not (Test-Path -LiteralPath (Join-Path $RepoRoot 'docs\FINAL_SPEC.md') -PathType Leaf)) {
     throw 'Install the verified AURORA v2 bundle first.'
 }
-$codex = Get-Command codex -ErrorAction Stop | Select-Object -First 1
-$helpText = (& $codex.Source --help 2>&1 | Out-String)
-if ($LASTEXITCODE -ne 0 -or $helpText -notmatch '--approve-for-me' -or $helpText -notmatch '--strict-config') {
-    throw 'This Codex CLI does not expose the required flags. No full-access fallback is permitted.'
-}
-$codexVersion = (& $codex.Source --strict-config --version 2>&1 | Out-String).Trim()
-if ($LASTEXITCODE -ne 0) { throw 'Codex strict-config preflight failed. No sandbox or approval fallback was attempted.' }
 $wsl = Get-Command wsl.exe -ErrorAction Stop
 $distros = ((& $wsl.Source --list --quiet 2>&1 | Out-String) -replace "`0", '') -split "\r?\n"
 if ($LASTEXITCODE -ne 0 -or $Distribution -notin @($distros | ForEach-Object { $_.Trim() })) {
@@ -83,17 +76,13 @@ $local = Join-Path $RepoRoot '.local'
 Assert-NoReparse $local
 [void][System.IO.Directory]::CreateDirectory($local)
 $record = [ordered]@{
-    status = 'PREPARED_AWAITING_IMPLEMENTATION_PROMPT'
+    status = 'PREPARED_NO_ML_ENV'
     recorded_at = [DateTimeOffset]::Now.ToString('o')
     powershell_version = $PSVersionTable.PSVersion.ToString()
-    codex_version = $codexVersion
     distribution = $Distribution
     repo_windows = $RepoRoot
     repo_wsl = $repoLinux
     runtime = $runtime
-    approval_mode = 'approve-for-me'
-    sandbox = 'workspace-write'
-    initial_prompt_supplied = $false
     dependency_installation = 'NOT_ATTEMPTED'
     gpu_qualification = 'NOT_RUN'
     experiments_launched = $false
@@ -106,16 +95,3 @@ $tmp = Join-Path $local ('preparation.' + [guid]::NewGuid().ToString('N') + '.tm
 Write-Host "Prepared: $RepoRoot"
 Write-Host "Runtime: $($runtime.runtime_wsl)"
 Write-Host 'No data/model downloads, ML dependency installs, training, or GPU qualification were performed.'
-if ($PrepareOnly) {
-    Write-Host 'Stopped before Codex. Run this launcher without -PrepareOnly to open the interactive input.'
-    return
-}
-Write-Host 'Opening native interactive Codex with Approve for me. No implementation prompt is supplied.'
-Write-Host 'Login, workspace trust, managed-policy constraints, or an auto-review denial may still require your attention.'
-Push-Location -LiteralPath $RepoRoot
-try {
-    & $codex.Source --approve-for-me --strict-config --cd $RepoRoot
-    if ($LASTEXITCODE -ne 0) {
-        throw "Codex exited with code $LASTEXITCODE. Approval and sandbox settings were not weakened."
-    }
-} finally { Pop-Location }

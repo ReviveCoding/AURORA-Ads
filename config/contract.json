@@ -6,20 +6,10 @@
   "tot_enabled": false,
   "multi_agent_enabled": false,
   "live_ads_writes": false,
-  "repo_windows": "C:\\Users\\bjw-0\\Downloads\\AURORA-Ads",
+  "repo_windows": ".",
   "wsl_distribution": "Ubuntu-22.04",
   "runtime_wsl_template": "$HOME/.local/share/aurora-ads",
   "heavy_gpu_jobs": 1,
-  "codex": {
-    "interactive": true,
-    "initial_prompt": null,
-    "preferred_flag": "--approve-for-me",
-    "observed_version": "0.155.1",
-    "observed_powershell": "7.6.6",
-    "strict_config": true,
-    "global_config_changes": false,
-    "full_access_fallback": false
-  },
   "primary_r3": {
     "horizon_days": 7,
     "model_snapshot_day": 41,
