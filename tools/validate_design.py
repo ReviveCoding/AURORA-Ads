@@ -11,7 +11,8 @@ def validate(root: Path, check_hashes: bool=True) -> dict:
     c=json.loads((root/'config/contract.json').read_text(encoding='utf-8'))
     assert c['application_agents']==1 and c['tot_enabled'] is False and c['multi_agent_enabled'] is False
     assert c['live_ads_writes'] is False and c['heavy_gpu_jobs']==1
-    assert c['repo_windows']==r'C:\Users\bjw-0\Downloads\AURORA-Ads'
+    assert c['repo_windows'] == '.'
+    assert (root / c['repo_windows'] / 'docs/FINAL_SPEC.md').is_file()
     assert c['primary_r3']['model_snapshot_day']==41 and c['primary_r3']['refit_at_freeze'] is False
     assert c['policy']['pseudo_reward_updates_primary'] is False
     assert c['policy']['decision_days']>c['policy']['maturation_flush_days']

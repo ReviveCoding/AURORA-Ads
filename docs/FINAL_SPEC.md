@@ -2,9 +2,9 @@
 
 Date: 2026-09-30. Status: DESIGN_READY_FOR_IMPLEMENTATION; not a completed ML experiment.
 Scope: one project, one application LLM agent, one physical RTX 4090 Laptop GPU.
-Canonical editable repository: `C:\Users\bjw-0\Downloads\AURORA-Ads`.
+The checkout containing `Start-Aurora.ps1` is the editable source root.
 This specification supersedes conflicting text in BASELINE_V1_ARCHIVED.md. That file is history, not instructions.
-The preparation package does not contain the implementation master prompt or a working AURORA ML pipeline.
+The preparation package sets up the runtime directory. Training and evaluation have separate entry points.
 
 ## 0. Fixed scope and hierarchy
 
@@ -234,9 +234,7 @@ Numerical GPU/CPU parity tolerances depend on operation, with FP64 reference for
 
 Canonical source is the requested Windows repo; no second editable clone in WSL. Heavy runtime is WSL ext4 at `$HOME/.local/share/aurora-ads`: data, caches, envs, runs, state and temp. Runtime marker binds repo identity. SQLite and active checkpoints stay ext4. Small reports/manifests are exported to Windows. Working source may be read via /mnt/c; editable install points to this canonical source. If immutable execution snapshots are used, they are hash-bound read-only artifacts, never a second development tree.
 
-Native PowerShell7 launches native Codex; WSL Ubuntu-22.04 is for qualified Python/CUDA. Do not install a Linux NVIDIA display driver, change BIOS/power settings or reboot automatically. Python environment is new and project-scoped; no mutation of old project environments. No dependency 'latest' sweep. Build/pin exact requirements after smoke qualification; hashes and hardware version go into runtime lock.
-
-2026-09-30 read-only local observation: PowerShell7.6.6; codex-cli0.155.1; help advertises --approve-for-me and --strict-config; Ubuntu-22.04 WSL2 present; GPU16376MiB total; temperature77C at the snapshot. This is installation/inventory evidence only, NOT a health or CUDA qualification. Prior abrupt GPU shutdown concerns require a explicit hardware qualification artifact. Do not start stress/training merely because a GPU is present. Current sensor values must be reread before future workloads.
+Run the setup script in PowerShell 7. Use WSL Ubuntu 22.04 for qualified Python and CUDA workloads. Do not install a Linux NVIDIA display driver, change BIOS/power settings or reboot automatically. Python environment is new and project-scoped; no mutation of old project environments. No dependency 'latest' sweep. Build/pin exact requirements after smoke qualification; hashes and hardware version go into runtime lock.
 
 One heavy GPU owner, batch/vectorized numerical parallelism, CPU workers2 initially maximum4 after qualification. Initial planned GPU allocation<=12GiB and headroom>=2GiB, application RAM target<=20GiB on32GiB host. Limit initial growth60GiB with20GiB backing-volume reserve; expanded artifacts require quota review. Device total includes display/other processes. Do not kill unrelated tasks to free VRAM. No silent CPU training fallback. CPU reference/statistics/ingestion remain allowed.
 
@@ -244,13 +242,9 @@ Recognize OOM vs device loss vs hard shutdown separately. A recoverable developm
 
 GPU planning quotas retained:24h predictive/delay/causal,12hpolicy,36hagent,12heval/systems,optional12hGRPO. These are allocation caps, not a runtime promise. Microbenchmarks before full run. Duration includes failed attempts and reference generation. Rate/quota/session interruption yields checkpoint/resume, not hidden background execution or fabricated completion.
 
-## 12. Interactive Codex boundary
+## 12. Runtime preparation
 
-The installed native CLI currently supports `--approve-for-me`: use it. It routes eligible approvals to automatic review while retaining workspace-write; it is not --yolo and not never-approval. The preparation script verifies local help again at execution. Unsupported flag/policy stops with a useful error, never silently switches to full access. Keep managed settings intact. Do not replace reviewer policy with 'approve everything'.
-
-Preparation can create the specified empty repo, verify bundle hashes, initialize the scoped ext4 runtime and collect read-only inventory. It must not submit a prompt, run codex exec, train, download GB datasets or install ML packages. With -StartCodex it opens the native interactive TUI WITHOUT a positional prompt. Login/trust/UAC/managed-policy interactions may still require user action; zero interruption is not guaranteed.
-
-Project docs are not an approval bypass. An escalated WSL command must be reviewed for its exact script, runtime target and side effects, not auto-allow the entire wsl.exe/python prefix. Existing user config/plugins are not rewritten. Model choice remains the user's current supported setting; local GPU is for AURORA open-model experiments, not necessarily Codex inference. No application multi-agent system is introduced by Codex's approval mechanism.
+Run `.\Start-Aurora.ps1` from the checkout. The script translates the Windows path through WSL, checks storage, validates the runtime marker and writes a local receipt. It stops before installing dependencies, downloading data or models, launching an interactive session or starting training. Existing automation may still pass `-PrepareOnly`.
 
 ## 13. Complete output set and finish definition
 

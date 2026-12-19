@@ -47,8 +47,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "bytes": 1183,
-      "sha256": "c2618079152cb80a4aa8f261b7b69890bc21857dd827b3e8d3b3c7684dda08b8"
+      "bytes": 1269,
+      "sha256": "21243ee7581990ad01254c69b0e4c4b79e74c146bbe8ade84bda4d0fc510d1f2"
     },
     {
       "path": ".gitignore",
@@ -112,8 +112,8 @@
     },
     {
       "path": "Start-Aurora.ps1",
-      "bytes": 6155,
-      "sha256": "fdda8b0e4bfbf31eb22bd9096a5877bd1119ac2a788abd4f4167f212ea944ab3"
+      "bytes": 4840,
+      "sha256": "087eecb235bebd5d4fc07d2e7d57479cf94a0e23d5c644f0f1b6afb1739086f5"
     },
     {
       "path": "TEST_REPORT.md",
@@ -142,8 +142,8 @@
     },
     {
       "path": "config/contract.json",
-      "bytes": 3094,
-      "sha256": "6cf026928ffa2794f34d72fe01135d8cda2c424a9d63974fca8f4e5907adabc5"
+      "bytes": 2775,
+      "sha256": "9c6f33adec77b231ce8043aeba65fcc19dd4b4e7115ca2e62833de5f68a87813"
     },
     {
       "path": "config/datasets.json",
@@ -177,18 +177,18 @@
     },
     {
       "path": "config/requirements-cpu-candidate.txt",
-      "bytes": 260,
-      "sha256": "1cab53a07d22a5109a145b6ceed90f497054c88a7007d5eff9aa6effd95aba63"
+      "bytes": 258,
+      "sha256": "cce397c17380a844ea3d4fa0942b3b717f824c668828a9c7bd27d537d1ac3382"
     },
     {
       "path": "config/requirements-gpu-candidate.txt",
-      "bytes": 275,
-      "sha256": "014cbea73477e0bfa6fb82717ce4801da388e223c2634deafb510e356330dde8"
+      "bytes": 277,
+      "sha256": "df8e301e82c9fc77d525d005d21cdca95c36e2dad904b216b29ca2b0cbb9f46a"
     },
     {
       "path": "config/requirements-mcp-candidate.txt",
-      "bytes": 89,
-      "sha256": "4be29d62a5a2ee4c0b5a2b18deea93f6eb2bdbeb711f6aa75a6b807a10896d1f"
+      "bytes": 90,
+      "sha256": "bab1f5767eba21b75fa5565efa77420dfb2f06bc57c3634a59b1cf0f55a0d870"
     },
     {
       "path": "config/resources.json",
@@ -227,8 +227,8 @@
     },
     {
       "path": "docs/FINAL_SPEC.md",
-      "bytes": 45088,
-      "sha256": "7270bdcfc4a53a3e5e29a3e1a03a97ac403b004cdf74a25df2efc27915cd4b4b"
+      "bytes": 43614,
+      "sha256": "e3df35f2520e9c37a540847463c31856187e4bbe6b605a15fa2fce2bf28c9011"
     },
     {
       "path": "docs/README.md",
@@ -272,8 +272,8 @@
     },
     {
       "path": "pyproject.toml",
-      "bytes": 1653,
-      "sha256": "c8251391752995dba600943c74974257a3c05393d6a97a6f826860b64030c6fa"
+      "bytes": 1585,
+      "sha256": "ab1c4f7b9350446a94854a0d9b1fa2f1b611917603faa42f3381e191032d6376"
     },
     {
       "path": "research/cpu_test_output.txt",
@@ -422,8 +422,8 @@
     },
     {
       "path": "src/aurora/causal.py",
-      "bytes": 2153,
-      "sha256": "474c7638a1a6fb07634ce784bb74c4d4ed1be96c36938f41c56e5c26fc04f56d"
+      "bytes": 2308,
+      "sha256": "1142deb0811e9c57daa572f8812ff9b9f9d44197d99ef17e1e49acfe4a33d1b4"
     },
     {
       "path": "src/aurora/completion.py",
@@ -732,8 +732,8 @@
     },
     {
       "path": "tests/test_design.py",
-      "bytes": 12035,
-      "sha256": "f1150f93fec2d318fc400370b6a9f785db22aa41c8cbc77d782120fbc7b02620"
+      "bytes": 11858,
+      "sha256": "9225026610db800dc8a3341c9281ca00b1884ba7e3c2a468cd5600a13c046035"
     },
     {
       "path": "tests/test_evidence_tables.py",
@@ -972,8 +972,8 @@
     },
     {
       "path": "tools/acquire_data.py",
-      "bytes": 21209,
-      "sha256": "e3442113b107a92212237ecaf4447d9626a77b94363c1c5e5897a30edad4c97a"
+      "bytes": 20873,
+      "sha256": "06aa9395a598625d14bacf591929edeb79e920a18acc641f225db38f2016a7fd"
     },
     {
       "path": "tools/admit_r3_clock.py",
@@ -1142,8 +1142,8 @@
     },
     {
       "path": "tools/inventory.ps1",
-      "bytes": 2429,
-      "sha256": "902dbe1f6941c960d6ec4bc2ad3b4e4bfc705678a20dbc1e4e37986f25c318da"
+      "bytes": 2463,
+      "sha256": "59d2be2b7f71736a9c4cc5c97028556aa5247aae5c7ecfbae10922de99766e75"
     },
     {
       "path": "tools/mcp_recovery_launch.py",
@@ -1222,8 +1222,8 @@
     },
     {
       "path": "tools/predictive_study.py",
-      "bytes": 16758,
-      "sha256": "49107872859f1d0f077a6029403536412e7ccc9852b9ee6a0eb6481d98a839d2"
+      "bytes": 17038,
+      "sha256": "6d50ae16312e21228e0e0197cf40152eb58d7417e42b774455e1ff8b15141096"
     },
     {
       "path": "tools/prepare_final_evidence.py",
@@ -1262,8 +1262,8 @@
     },
     {
       "path": "tools/qualify_bidder_world.py",
-      "bytes": 4354,
-      "sha256": "c027b708e8e2125afd41576bd9db04bbc4285bf49170bfa10d04000cb47fdd52"
+      "bytes": 4352,
+      "sha256": "f89fbed9e802df488310010862b255439d0e97d78f466cf08021c3c5a5b0d56f"
     },
     {
       "path": "tools/qualify_completion_projection.py",
@@ -1402,13 +1402,13 @@
     },
     {
       "path": "tools/v3_shadow_preflight.py",
-      "bytes": 4794,
-      "sha256": "4d0598e4f8ab90ac3ec6f2d52437a709a0b1387057f043d8e1bd9dc9d80cc97b"
+      "bytes": 4782,
+      "sha256": "353b58752d18a0b2aa10790c5d7fcba41fa1c37bcdde6867eee116cf8b673501"
     },
     {
       "path": "tools/validate_design.py",
-      "bytes": 2587,
-      "sha256": "c022ef4bcd0fc048219474c4c781010e588f8a9d2fae9ee50ac51d667b5f4eae"
+      "bytes": 2625,
+      "sha256": "b75ed58345770e6953188ad6a642e1ed26e41e2f1d298f5177578e307ded8702"
     },
     {
       "path": "tools/verify_evidence_tables.py",
@@ -1426,6 +1426,6 @@
       "sha256": "6c32db91d004916a50198ec99c989dc695cde2eabb69ac7161dbd9277341317d"
     }
   ],
-  "publication_revision": "english-documentation-20261013",
-  "publication_revision_note": "English design replacements and a research snapshot path migration only. Historical release provenance remains available in previous Git commits."
+  "publication_revision": "portable-runtime-20261219",
+  "publication_revision_note": "Distribution inventory for the portable checkout. Includes earlier source corrections since the last published inventory. Scientific receipts and frozen results retain their original identities."
 }

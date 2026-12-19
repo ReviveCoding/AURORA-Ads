@@ -21,7 +21,7 @@ from aurora.state import Action
 from aurora.studies import Study
 
 ORIGINAL_SHA = "baf0e3e02c261188c7ef35c731193f95f87b6bcbf0a05c393ef49ceeb4bc544a"
-ORIGINAL_PATH = Path("/home/bjw-0/.local/share/aurora-ads/runs/e09_policy_repair_archive_1790907924656688978/original_evidence/src/aurora/simulator.py")
+ORIGINAL_PATH = Path.home() / (".local/share/aurora-ads/runs/e09_policy_repair_archive_1790907924656688978/original_evidence/src/aurora/simulator.py")
 
 
 def qualify_one(item):
