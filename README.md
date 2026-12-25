@@ -112,3 +112,7 @@ This repository is for local research and evaluation. It does not authorize live
 See [CHANGELOG.md](CHANGELOG.md) and the [v1.0.0 GitHub release](https://github.com/ReviveCoding/AURORA-Ads/releases/tag/v1.0.0).
 
 > **Licensing note:** v1.0.0 does not include an open-source license file. Check the repository's current licensing status before reuse or redistribution.
+
+## Technical report
+
+[PDF](TECHNICAL_REPORT.pdf) · [LaTeX source](TECHNICAL_REPORT.tex) · [Short report](TECHNICAL_REPORT.md)

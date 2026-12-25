@@ -1,0 +1,190 @@
+% Build with pdfLaTeX. All tables and references are embedded.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier,geometry,booktabs,tabularx,xcolor,graphicx,hyperref}
+\geometry{top=1.08in,bottom=1.02in,left=1.04in,right=1.04in,headheight=16pt,headsep=23pt,footskip=34pt}
+\definecolor{Ink}{HTML}{162F46}
+\definecolor{Teal}{HTML}{006E68}
+\definecolor{Mist}{HTML}{EDF5F3}
+\definecolor{Muted}{HTML}{455D6A}
+\hypersetup{pdftitle={Delayed advertising labels and executable agent decisions},pdfauthor={Jinwoo Bae},colorlinks=true,urlcolor=Teal,linkcolor=Teal,pdfdisplaydoctitle=true}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{4.5pt}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\sffamily\color{Ink}#1\par}\nobreak}
+\newcommand{\kicker}[1]{{\sffamily\bfseries\small\color{Teal}#1\par}\nobreak}
+\newcommand{\chaptertitle}[2]{\newpage\pdfbookmark[0]{#2}{part\thepage}\kicker{#1}\vspace{1pt}{\raggedright\color{Ink}\sffamily\fontsize{21}{24}\selectfont\bfseries #2\par}\vspace{5pt}}
+\newcommand{\mathline}[1]{\par\begingroup
+\setlength{\fboxsep}{9pt}\sbox0{$\displaystyle #1$}
+\colorbox{Mist}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][c]{\color{Ink}\ifdim\wd0>.92\linewidth\resizebox{.92\linewidth}{!}{\usebox0}\else\usebox0\fi}}\par\endgroup}
+\newcommand{\entry}[2]{\par\noindent\hangindent=2.7em\hangafter=1\makebox[2.7em][l]{\textsf{\bfseries\color{Muted}#1}}#2\par}
+\makeatletter
+\def\ps@research{\def\@oddhead{\hbox to\textwidth{\color{Teal}\rule{15pt}{3pt}\hspace{7pt}\small\sffamily\bfseries RESEARCH\hfill\color{Muted}\footnotesize AURORA-Ads}}
+\def\@oddfoot{\hbox to\textwidth{\sffamily\footnotesize\color{Muted}Jinwoo Bae\hfill Technical report\quad\textcolor{Teal}{\bfseries\thepage}}}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\begin{document}
+\color{Ink}
+\linespread{1.075}\selectfont
+
+
+\pdfbookmark[0]{Delayed advertising labels and executable agent decisions}{opening}
+
+\kicker{01\quad RESEARCH QUESTION}
+
+{\raggedright\fontsize{25}{28}\selectfont\sffamily\bfseries Delayed advertising labels and executable agent decisions\par}
+
+{\small\sffamily Jinwoo Bae\quad\textcolor{Muted}{25 December 2026}\par}
+
+\textcolor{Teal}{\rule{\linewidth}{.9pt}}
+
+AURORA-Ads v1 evaluates two separate problems. The prediction study asks how well a frozen score anticipates an observed outcome. The agent study asks whether a proposed action can complete an executable workflow. Neither endpoint measures incremental advertising revenue.
+
+\sub{Main finding}
+
+The pending labels are too few to explain the gap between the mature event rate and D1's mean prediction. That conclusion uses the bounded support of a binary outcome. Log loss requires an additional assumption about extreme forecasts.
+
+\sub{Outcome availability}
+
+The R3 final population contains 286,467 rows. Of these, 286,381 have known labels and 86 remain unknown. Preserve unknowns in the population ledger. Treating every pending event as a negative would change both prevalence and the training target.
+
+For a binary label $y$ and probability $p$, the loss is $-y\log p-(1-y)\log(1-p)$. The table uses the published aggregate scores. The final column subtracts the mature logistic reference before rounding.
+
+\medskip
+
+\par\begingroup\sffamily\footnotesize\setlength{\parskip}{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.4\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.24\dimexpr\linewidth-18pt\relax}@{}}
+\toprule
+\bfseries\color{Teal} Comparison & \bfseries\color{Teal} Endpoint & \bfseries\color{Teal} Study scope \\
+\midrule
+Frozen D1, D2 and D4 scores & Log loss on known labels & Final cohort \\
+\bottomrule
+\end{tabular}\par\endgroup
+
+\vfill{\small\sffamily\color{Muted}Source revision\quad\href{https://github.com/ReviveCoding/AURORA-Ads/tree/53f8d9dbb2f553e68cc6661220718c3f66e225b5}{\texttt{53f8d9dbb2f5}}\hfill Recorded evidence \enspace 2\quad Analysis \enspace 3\quad Audit \enspace 4\par}
+
+\normalsize
+
+\chaptertitle{02\quad EVIDENCE}{Experimental record}
+
+\begingroup 
+
+\sub{Loss on mature outcomes}
+
+\par\begingroup\sffamily\small\setlength{\parskip}{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.26\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.38\dimexpr\linewidth-18pt\relax}@{}}
+\toprule
+\bfseries\color{Teal} Frozen model & \bfseries\color{Teal} Log loss & \bfseries\color{Teal} Excess over D1 \\
+\midrule
+D1 & 0.251955 & 0 \\
+D2 & 0.252963 & 0.001008 \\
+D4 & 0.254828 & 0.002873 \\
+\bottomrule
+\end{tabular}\par\endgroup
+
+D1 has the lowest observed loss. Its mean forecast of 9.031\% still exceeds the observed 7.973\% by about 1.06 percentage points. The post hoc calibration slope was 0.948. Ranking performance (AUROC 0.738) does not resolve that level error. Refitting a correction on this split would consume its value as a final comparison.
+
+\sub{Agent outcomes}
+
+The 192 admitted development observations cover prompting, supervised fine-tuning, DPO and IPO. All four family-macro success means were zero. The tie-break selected DPO. In the supplemental held-out data, 43 prompt-only and 44 DPO observations yielded 43 matches. The unmatched observation contributes no paired contrast. The planned confirmation remained incomplete, and the evidence cannot establish a DPO advantage in success or safety.
+
+\sub{Numerical check}
+
+\mathline{286381+86=286467,\quad 0.252963-0.251955=0.001008}
+
+The small change in mean loss requires identical row eligibility and a common convention for extreme probabilities. Prediction performance and the ability to finish a workflow were evaluated on different records.
+
+\endgroup
+
+\chaptertitle{03\quad ANALYSIS}{How pending labels affect prevalence}
+
+Index known events by $K$ and pending records by $U$. Let $s$ count observed positives. The known population stays fixed when the pending labels mature. The following calculation assumes the published event rate refers to the known rows. It keeps the model and the scoring cutoff fixed.
+
+\sub{Proposition}
+
+Completing a binary outcome ledger can move the full-population positive fraction across an interval no wider than the fraction of unknown labels.
+
+\mathline{\frac{s}{K+U}\le \bar y_{\rm full}\le\frac{s+U}{K+U},\qquad K=286381,\quad U=86.}
+
+\textbf{Derivation.} The pending positive count is an integer between zero and $U$. Adding these endpoints to $s$ and dividing by the common denominator gives sharp bounds. Their width is about 0.0300 percentage points. Without clipping, a pending positive with prediction approaching zero has arbitrarily large loss, so the same argument cannot bound the mean log loss.
+
+\sub{Sensitivity to assumptions}
+
+\par\begingroup\sffamily\small\setlength{\parskip}{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.32\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.34\dimexpr\linewidth-18pt\relax}@{}}
+\toprule
+\bfseries\color{Teal} Pending positives & \bfseries\color{Teal} Implied rate, \% & \bfseries\color{Teal} Gap to 9.031\%, pp \\
+\midrule
+0 & 7.970606 & 1.060394 \\
+20 & 7.977588 & 1.053412 \\
+43 & 7.985617 & 1.045383 \\
+65 & 7.993297 & 1.037703 \\
+86 & 8.000627 & 1.030373 \\
+\bottomrule
+\end{tabular}\par\endgroup
+
+The implied rates use 7.973\% as a rounded input. They compare with a fixed reference prediction. If the forecasts for pending rows are unavailable, a new mean prediction for the full cohort cannot be inferred from this table.
+
+\chaptertitle{04\quad VERIFICATION}{Separating probability quality from action quality}
+
+\kicker{Audit unit\quad mature impression}
+
+Rebuild the maturity mask from observation and cutoff times. Save the probabilities before filtering, then score each model on the same known row IDs. In the agent study construct a separate matched key from the workflow and trial. Exclude unmatched observations only from the paired contrast.
+
+\sub{Statistical considerations}
+
+For a binary event with conditional probability $q$, consider a forecast $p$ issued before observing its realization. Conditional expected squared error decomposes into an irreducible event term and the squared discrepancy in the forecast.
+
+\mathline{E[(p-Y)^2\mid X]=q(1-q)+(p-q)^2,\qquad q=P(Y=1\mid X).}
+
+Expand $q(1-p)^2+(1-q)p^2$ and complete the square. The second term vanishes at $p=q$. A monotone transformation can preserve a ranking while changing the value of this term. Binning scores can also mask positive and negative calibration errors inside a bin.
+
+To compare probability quality, keep the cohort and its weights fixed and preserve both raw and recalibrated predictions. To compare decisions, apply the exact threshold or budget separately. If outcomes arrive late, inspect the scoring mask by forecast level. Informative missingness can change the apparent calibration even when the scoring code is correct.
+
+\sub{Audit procedure}
+
+Check the label ledger and recalculate the loss differences from the result CSV. Run {\small\texttt{python -m pytest -q}} for the source tests. Reproducing the original fits requires inputs and execution artifacts outside the public package. The post hoc diagnostics describe this release and cannot be treated as a second independent trial.
+
+\chaptertitle{05\quad SOURCES}{Evidence and references}
+
+\sub{AURORA-Ads}
+
+{\small\sffamily\color{Muted}The repository links below identify the evidence revision. The additional calculations on pages 2 and 3 use the stated inputs and assumptions.\par}
+
+\begingroup\small\raggedright
+
+\entry{R1}{\href{https://github.com/ReviveCoding/AURORA-Ads/blob/53f8d9dbb2f553e68cc6661220718c3f66e225b5/README.md}{Project documentation}}
+
+\entry{R2}{\href{https://github.com/ReviveCoding/AURORA-Ads/blob/53f8d9dbb2f553e68cc6661220718c3f66e225b5/docs/results/v1/RESULTS.csv}{docs/\allowbreak{}results/\allowbreak{}v1/\allowbreak{}RESULTS.csv}}
+
+\entry{R3}{\href{https://github.com/ReviveCoding/AURORA-Ads/blob/53f8d9dbb2f553e68cc6661220718c3f66e225b5/docs/results/v1/CLAIMS.md}{docs/\allowbreak{}results/\allowbreak{}v1/\allowbreak{}CLAIMS.md}}
+
+\entry{R4}{\href{https://github.com/ReviveCoding/AURORA-Ads/blob/53f8d9dbb2f553e68cc6661220718c3f66e225b5/docs/results/v1/MODEL_RISK.md}{docs/\allowbreak{}results/\allowbreak{}v1/\allowbreak{}MODEL\_\allowbreak{}RISK.md}}
+
+\endgroup
+
+\sub{Methods and data}
+
+Calibration [M1] concerns correspondence between probabilities and frequencies. DPO [M2] concerns the separate agent intervention. Brier's probability score [M3] is used on page 4 to clarify why a ranking can survive a change in calibration.
+
+\begingroup\small\raggedright
+
+\entry{M1}{\href{https://proceedings.mlr.press/v70/guo17a.html}{Chuan Guo et al. (2017). On Calibration of Modern Neural Networks. ICML, PMLR 70.}}
+
+\entry{M2}{\href{https://arxiv.org/abs/2305.18290}{Rafael Rafailov et al. (2023). Direct Preference Optimization: Your Language Model is Secretly a Reward Model. arXiv 2305.18290.}}
+
+\entry{M3}{\href{https://journals.ametsoc.org/view/journals/mwre/78/1/1520-0493_1950_078_0001_vofeit_2_0_co_2.xml}{G. Brier (1950). Verification of Forecasts Expressed in Terms of Probability. Monthly Weather Review 78, 1-3.}}
+
+\endgroup
+
+\vfill\textcolor{Teal}{\rule{\linewidth}{.5pt}}
+
+{\small\sffamily\href{https://github.com/ReviveCoding/AURORA-Ads}{ReviveCoding / AURORA-Ads}\par}
+
+\end{document}
