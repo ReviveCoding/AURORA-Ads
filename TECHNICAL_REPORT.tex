@@ -16,27 +16,33 @@
 \setlength{\tabcolsep}{4.5pt}
 \raggedbottom
 \setlength{\emergencystretch}{3em}
-\newcommand{\sub}[1]{\par\medskip{\large\bfseries\sffamily\color{Ink}#1\par}\nobreak}
+\newcommand{\sub}[1]{\subsection{#1}}
 \newcommand{\kicker}[1]{{\sffamily\bfseries\small\color{Teal}#1\par}\nobreak}
-\newcommand{\chaptertitle}[2]{\newpage\pdfbookmark[0]{#2}{part\thepage}\kicker{#1}\vspace{1pt}{\raggedright\color{Ink}\sffamily\fontsize{21}{24}\selectfont\bfseries #2\par}\vspace{5pt}}
+
 \newcommand{\mathline}[1]{\par\begingroup
 \setlength{\fboxsep}{9pt}\sbox0{$\displaystyle #1$}
 \colorbox{Mist}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][c]{\color{Ink}\ifdim\wd0>.92\linewidth\resizebox{.92\linewidth}{!}{\usebox0}\else\usebox0\fi}}\par\endgroup}
 \newcommand{\entry}[2]{\par\noindent\hangindent=2.7em\hangafter=1\makebox[2.7em][l]{\textsf{\bfseries\color{Muted}#1}}#2\par}
+\setcounter{secnumdepth}{1}
+\clubpenalty=7000\widowpenalty=7000\displaywidowpenalty=7000
 \makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-2.6ex plus -.6ex minus -.1ex}{.7ex}{\raggedright\color{Ink}\LARGE\sffamily\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-1.6ex plus -.2ex}{.2ex}{\raggedright\color{Teal}\large\sffamily\bfseries}}
 \def\ps@research{\def\@oddhead{\hbox to\textwidth{\color{Teal}\rule{15pt}{3pt}\hspace{7pt}\small\sffamily\bfseries RESEARCH\hfill\color{Muted}\footnotesize AURORA-Ads}}
 \def\@oddfoot{\hbox to\textwidth{\sffamily\footnotesize\color{Muted}Jinwoo Bae\hfill Technical report\quad\textcolor{Teal}{\bfseries\thepage}}}
 \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
 \makeatother
 \pagestyle{research}
 \begin{document}
+
+
 \color{Ink}
 \linespread{1.075}\selectfont
 
 
 \pdfbookmark[0]{Delayed advertising labels and executable agent decisions}{opening}
 
-\kicker{01\quad RESEARCH QUESTION}
+\kicker{RESEARCH QUESTION}
 
 {\raggedright\fontsize{25}{28}\selectfont\sffamily\bfseries Delayed advertising labels and executable agent decisions\par}
 
@@ -46,11 +52,11 @@
 
 AURORA-Ads v1 evaluates two separate problems. The prediction study asks how well a frozen score anticipates an observed outcome. The agent study asks whether a proposed action can complete an executable workflow. Neither endpoint measures incremental advertising revenue.
 
-\sub{Main finding}
+\textsf{\bfseries\color{Teal}Principal finding.}\enspace
 
 The pending labels are too few to explain the gap between the mature event rate and D1's mean prediction. That conclusion uses the bounded support of a binary outcome. Log loss requires an additional assumption about extreme forecasts.
 
-\sub{Outcome availability}
+\section{Outcome availability}
 
 The R3 final population contains 286,467 rows. Of these, 286,381 have known labels and 86 remain unknown. Preserve unknowns in the population ledger. Treating every pending event as a negative would change both prevalence and the training target.
 
@@ -67,11 +73,38 @@ Frozen D1, D2 and D4 scores & Log loss on known labels & Final cohort \\
 \bottomrule
 \end{tabular}\par\endgroup
 
-\vfill{\small\sffamily\color{Muted}Source revision\quad\href{https://github.com/ReviveCoding/AURORA-Ads/tree/53f8d9dbb2f553e68cc6661220718c3f66e225b5}{\texttt{53f8d9dbb2f5}}\hfill Recorded evidence \enspace 2\quad Analysis \enspace 3\quad Audit \enspace 4\par}
+
 
 \normalsize
 
-\chaptertitle{02\quad EVIDENCE}{Experimental record}
+
+
+\section{Label delay, scoring and the choice of denominator}
+
+\subsection{What the mature rows identify}
+
+Let $M$ mark a known label at the evaluation cutoff and $\ell_j$ be model $j$'s log loss. Averaging the mature rows estimates $E[\ell_j\mid M=1]$. The full-cohort difference depends on the unknown conditional risk at $M=0$. A small missing fraction constrains the prevalence error. Log loss can still be arbitrarily large if a forecast approaches zero for a positive label.
+
+For a stated clipping level $\epsilon$ in $(0,1/2)$, each loss lies between $-\log(1-\epsilon)$ and $-\log\epsilon$. Substituting the two possible labels in the binary score proves both endpoints. With $n$ observed and $m$ pending outcomes, a challenger whose observed mean excess is $d$ has full-population excess in the interval
+
+\mathline{{nd-mB\over n+m}\ \leq\ D\ \leq\ {nd+mB\over n+m},\qquad B=\log{1-\epsilon\over\epsilon}.}
+
+The bound assumes the observed excess was computed with that same clipping convention. With 86 pending labels and $\epsilon=0.01$, the maximum adverse contribution is about 395.2 nats. This exceeds the mature D2 gap but is below the mature D4 gap. The clipping value is a sensitivity assumption. It should not be retroactively attached to predictions that were scored without it.
+
+\par\begingroup\sffamily\footnotesize\setlength{\parskip}{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22837\dimexpr\linewidth-27pt\relax}>{\raggedright\arraybackslash}p{0.29106\dimexpr\linewidth-27pt\relax}>{\raggedright\arraybackslash}p{0.2522\dimexpr\linewidth-27pt\relax}>{\raggedright\arraybackslash}p{0.22837\dimexpr\linewidth-27pt\relax}@{}}
+\toprule
+\bfseries\color{Teal} Model & \bfseries\color{Teal} Mean loss & \bfseries\color{Teal} Total loss in nats & \bfseries\color{Teal} Excess in nats \\
+\midrule
+D1 & 0.25195453 & 72154.99 & 0 \\
+D2 & 0.25296295 & 72443.78 & 288.79 \\
+D4 & 0.25482761 & 72977.79 & 822.80 \\
+\bottomrule
+\end{tabular}\par\endgroup
+
+For a sharper comparison, retain both forecasts on every pending impression. The smaller of the two possible log-ratio differences gives its lower contribution and the larger gives its upper contribution. Summation is exact for arbitrary missing labels because every row may take either binary value. Marginal loss means do not contain those paired ratios.
+
+\section{Results for the specified comparison}
 
 \begingroup 
 
@@ -102,7 +135,21 @@ The small change in mean loss requires identical row eligibility and a common co
 
 \endgroup
 
-\chaptertitle{03\quad ANALYSIS}{How pending labels affect prevalence}
+
+
+\section{How much of the error is a level shift?}
+
+D1 predicted a mean of 0.090310 against 0.079726 observed. For bins with weights $w_b$, forecast means $p_b$ and frequencies $r_b$, the triangle inequality gives
+
+\mathline{\sum_b w_b|p_b-r_b|\geq\left|\sum_b w_b(p_b-r_b)\right|=|\bar p-\bar y|.}
+
+The observed mean gap of 0.010584 accounts for about 96.4\% of the ten-quantile ECE of 0.010983. This is a statement about cancellation between bin means. Large within-bin errors can remain since the calculation pools impressions before taking absolute values. D1 and D4 differ by 0.023051 in mean absolute forecast, more than twice the mean D1 level gap.
+
+\subsection{The separate action audit}
+
+The 279 admitted development and supplemental observations include 11 unsafe proposals and one wrong commit. These give proposal and commit frequencies of 3.94\% and 0.36\% with that common denominator. Without the proposal-to-commit cross-tabulation, the difference cannot be attributed to a particular safeguard. An unmatched DPO observation also prevents a paired table of 44. Family-macro success averages family means, so a valid comparison must define what happens to families missing in one arm.
+
+\section{How pending labels affect prevalence}
 
 Index known events by $K$ and pending records by $U$. Let $s$ count observed positives. The known population stays fixed when the pending labels mature. The following calculation assumes the published event rate refers to the known rows. It keeps the model and the scoring cutoff fixed.
 
@@ -131,33 +178,77 @@ Completing a binary outcome ledger can move the full-population positive fractio
 
 The implied rates use 7.973\% as a rounded input. They compare with a fixed reference prediction. If the forecasts for pending rows are unavailable, a new mean prediction for the full cohort cannot be inferred from this table.
 
-\chaptertitle{04\quad VERIFICATION}{Separating probability quality from action quality}
+
+
+\section{Earlier prediction, auction and agent studies}
+
+\subsection{From the click benchmark to logged policies}
+
+{\small\sffamily\color{Muted}A1, pp. 8, 9, 10\par}\nopagebreak
+
+R1 evaluates recorded click prediction on an admitted Criteo attribution release using a frozen temporal benchmark. The roster includes a prior-only reference, logistic models, tree models, embedding MLPs, and DCNv2 candidates. Development selected DCNv2\_\allowbreak{}emb16. The conventional comparator was P2\_\allowbreak{}depth4. Final outcomes were not used to replace the selected candidate.
+
+The selected DCNv2 reduced log loss relative to the development-selected conventional P2\_\allowbreak{}depth4 by 0.00054007 nats per impression, with a paired interval of [-0.00099348, -0.00008666]. The nominal direction is favorable, but it did not clear the project practical superiority gate. Scientific status therefore remains unconfirmed. This track provides a useful example of separating statistical evidence from practical promotion rules.
+
+R4 evaluates fixed position-1 policies over 34 eligible items with disjoint partitions for targets, rewards, selection and final scoring. DM, IPS, SNIPS, and DR estimators are retained with raw/clipped weights, support diagnostics, and effective-sample-size information. The final contains 41,536 rows but only two UTC-day clusters.
+
+\subsection{Auction control with common simulator inputs}
+
+{\small\sffamily\color{Muted}A1, p. 11\par}\nopagebreak
+
+The S1 simulator provides a controlled environment in which policy actions can change future state while exogenous random streams remain pairable across arms. The default study uses 14 decision days at 15-minute action cadence, 7-day conversion maturation, and a separate receipt flush. Auction mechanics include first-and second-price modes, while spend, intervention cost, delayed reward availability, and budget constraints are explicit.
+
+Simulator qualification establishes code compatibility and controlled mechanics, not production economic realism. That distinction is central to interpreting the policy results.
+
+The main policy study compares the frozen adaptive MSCP controller with a static conventional controller under paired synthetic worlds. The final confirmation used 200 complete exogenous worlds conditional on the finite simulator catalog.
+
+A development decomposition helps explain the loss. Relative to static, the locked policy added approximately +0.16841 purchase value but -0.69680 additional spend and -0.000261 operating cost, producing a net difference of approximately -0.52865 in that diagnostic decomposition. This is a selected-system contrast, not an isolated learning-effect experiment: the static bid and MSCP default bid differ by design.
+
+\subsection{Which agent observations entered the study}
+
+{\small\sffamily\color{Muted}A1, p. 12\par}\nopagebreak
+
+The application-Agent program uses a single pinned Qwen3-based tool-using agent and deterministic host controls. Four arms are compared: prompt-only, supervised fine-tuning (SFT), direct preference optimization (DPO), and identity preference optimization (IPO). Training/restart compatibility and semantic task evaluation are intentionally separated.
+
+The continuation completed 192 immutable development cases, 48 per arm. Family-macro executable-success mean was zero for prompt-only, SFT, DPO, and IPO. DPO was selected through the frozen secondary tie-break after equal zero success, not because it demonstrated task-success improvement.
+
+\subsection{Delayed outcomes and loss concentration}
+
+{\small\sffamily\color{Muted}A1, pp. 14, 16, 17, 18\par}\nopagebreak
+
+R3 illustrates why chronology and admission rules matter. The original generic source cap blocked a roughly 2.003 GB publisher archive. A later source-specific prospective exception admitted the official artifact without changing the default cap or introducing mirrors/authentication. Streaming conversion produced 15,995,634 valid rows. 20,958 exact full-record repetitions were retained because purchase identity was unavailable. Reporting lag was not empirically supplied and was kept separate from conversion occurrence.
+
+The selected R3 D1 model retained useful discrimination but showed measurable calibration drift from selection to final. Final mean prediction was 0.09031 versus prevalence 0.07973, an average overprediction of about 1.06 percentage points. Calibration slope was 0.9481. Fixed-bin ECE increased from 0.00412 on selection to 0.01059 on final.
+
+A strictly post-hoc chronological sensitivity fit a logistic recalibrator on origin days 70-75 and evaluated days 76- 81. Late-period logloss improved from 0.254002 to 0.253094 and quantile ECE from 0.011566 to 0.007809. This analysis was not applied to v1 and cannot be interpreted as a confirmed maintenance policy. It motivates a prospectively frozen past-only recalibration study in v2.
+
+Aggregate logloss hides substantial concentration. Sorting final D1 rows by individual logloss shows that the worst 1\% contributes 13.2\% of total loss, the worst 5\% contributes 49.5\%, and the worst 10\% contributes 69.9\%.
+
+Operational score regimes show increasing overprediction in higher-score bands. This suggests that global calibration maintenance alone may be insufficient. V2 should prospectively track high-risk score strata and stable business-semantic slices with minimum sample-size rules. Hashed feature categories are useful for diagnosis but should not be treated as stable business segments until mapped prospectively.
+
+D1 and D4 are highly rank-correlated yet can disagree materially on individual probabilities. Mean absolute difference is 0.02305, p95 is 0.08261, and p99 is 0.12764. In the top 5\% disagreement tail, D1 has lower row-wise logloss on about 68.0\% of rows. Hashed partner\_\allowbreak{}id is the strongest observed disagreement attribution, followed by geography/category-related features.
+
+These results support a distinction between directional robustness and parameter invariance: regularized linear coefficients largely preserve sign direction while changing magnitude substantially, and the neural recipes remain correlated while producing nontrivial probability and performance changes.
+
+\section{Reproducing the comparison}
 
 \kicker{Audit unit\quad mature impression}
 
 Rebuild the maturity mask from observation and cutoff times. Save the probabilities before filtering, then score each model on the same known row IDs. In the agent study construct a separate matched key from the workflow and trial. Exclude unmatched observations only from the paired contrast.
 
-\sub{Statistical considerations}
-
-For a binary event with conditional probability $q$, consider a forecast $p$ issued before observing its realization. Conditional expected squared error decomposes into an irreducible event term and the squared discrepancy in the forecast.
-
-\mathline{E[(p-Y)^2\mid X]=q(1-q)+(p-q)^2,\qquad q=P(Y=1\mid X).}
-
-Expand $q(1-p)^2+(1-q)p^2$ and complete the square. The second term vanishes at $p=q$. A monotone transformation can preserve a ranking while changing the value of this term. Binning scores can also mask positive and negative calibration errors inside a bin.
-
-To compare probability quality, keep the cohort and its weights fixed and preserve both raw and recalibrated predictions. To compare decisions, apply the exact threshold or budget separately. If outcomes arrive late, inspect the scoring mask by forecast level. Informative missingness can change the apparent calibration even when the scoring code is correct.
-
 \sub{Audit procedure}
 
 Check the label ledger and recalculate the loss differences from the result CSV. Run {\small\texttt{python -m pytest -q}} for the source tests. Reproducing the original fits requires inputs and execution artifacts outside the public package. The post hoc diagnostics describe this release and cannot be treated as a second independent trial.
 
-\chaptertitle{05\quad SOURCES}{Evidence and references}
 
-\sub{AURORA-Ads}
 
-{\small\sffamily\color{Muted}The repository links below identify the evidence revision. The additional calculations on pages 2 and 3 use the stated inputs and assumptions.\par}
+\section{Study records and references}
+
+\subsection{Source files at the evidence revision}
 
 \begingroup\small\raggedright
+
+
 
 \entry{R1}{\href{https://github.com/ReviveCoding/AURORA-Ads/blob/53f8d9dbb2f553e68cc6661220718c3f66e225b5/README.md}{Project documentation}}
 
@@ -167,13 +258,25 @@ Check the label ledger and recalculate the loss differences from the result CSV.
 
 \entry{R4}{\href{https://github.com/ReviveCoding/AURORA-Ads/blob/53f8d9dbb2f553e68cc6661220718c3f66e225b5/docs/results/v1/MODEL_RISK.md}{docs/\allowbreak{}results/\allowbreak{}v1/\allowbreak{}MODEL\_\allowbreak{}RISK.md}}
 
+
+
+\entry{A1}{Jinwoo Bae. \emph{AURORA-Ads v1}. Author archive. Page references identify the material adapted in the experimental account.}
+
 \endgroup
 
-\sub{Methods and data}
+\subsection{Methods and data}
+
+
 
 Calibration [M1] concerns correspondence between probabilities and frequencies. DPO [M2] concerns the separate agent intervention. Brier's probability score [M3] is used on page 4 to clarify why a ranking can survive a change in calibration.
 
+
+
+\textsf{\color{Teal}[S1]} The clipped-loss calculation concerns binary probability assessment. It places no bound on the monetary effect of an auction action.
+
 \begingroup\small\raggedright
+
+
 
 \entry{M1}{\href{https://proceedings.mlr.press/v70/guo17a.html}{Chuan Guo et al. (2017). On Calibration of Modern Neural Networks. ICML, PMLR 70.}}
 
@@ -181,9 +284,15 @@ Calibration [M1] concerns correspondence between probabilities and frequencies. 
 
 \entry{M3}{\href{https://journals.ametsoc.org/view/journals/mwre/78/1/1520-0493_1950_078_0001_vofeit_2_0_co_2.xml}{G. Brier (1950). Verification of Forecasts Expressed in Terms of Probability. Monthly Weather Review 78, 1-3.}}
 
+
+
+\entry{S1}{\href{https://doi.org/10.1198/016214506000001437}{Tilmann Gneiting and Adrian E. Raftery (2007). Strictly proper scoring rules, prediction, and estimation. Journal of the American Statistical Association 102, 359-378.}}
+
 \endgroup
 
-\vfill\textcolor{Teal}{\rule{\linewidth}{.5pt}}
+\medskip\textcolor{Teal}{\rule{\linewidth}{.5pt}}
+
+
 
 {\small\sffamily\href{https://github.com/ReviveCoding/AURORA-Ads}{ReviveCoding / AURORA-Ads}\par}
 
