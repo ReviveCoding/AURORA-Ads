@@ -19,7 +19,7 @@ Version **v1.0.0** closes the first research program. The repository publishes s
 | Agent held-out | 43 prompt-only + 44 DPO valid observations; original paired confirmation remains incomplete/underpowered |
 | Agent task success | Zero executable-success mean; DPO selected by predeclared tie-break, not demonstrated superiority |
 | R3 final | 286,467 frozen final rows |
-| Final logloss | D1 **0.251955**, D2 **0.252963**, D4 **0.254828** |
+| Final log loss (lower is better) | D1 mature logistic 0.251955 · D2 finite-horizon feedback-shift 0.252963 · D4 neural challenger 0.254828 |
 | Neural challenger | D4 superiority **not established** |
 | Post-hoc model risk | Calibration drift, concentrated error, structured disagreement, materiality concentration, Agent operability/safety risk |
 | Production claim | None: no live spend, commercial lift, production reliability, or regulatory qualification |
