@@ -7,7 +7,9 @@
 
 AURORA-Ads separates two questions. Can a model predict conversions when labels arrive late? Can an agent execute a valid campaign action?
 
-On 286,467 final rows, logistic regression trained on mature labels achieved the lowest log loss of three models (0.251955 vs 0.254828 for the neural challenger). In the separate agent study, mean executable success was zero. A prespecified tie-break selected DPO. [Study results](docs/results/v1/RESULTS.csv)
+Logistic regression trained on mature labels had the lowest log loss of the three conversion models (0.251955 vs 0.254828 for the neural model). Of 286,467 final rows, 286,381 had known seven-day outcomes and 86 remained unlabeled. [Conversion results](docs/results/v1/RESULTS.csv)
+
+In the separate campaign simulation, none of the four agent strategies completed a task successfully during development. A prespecified tie-break selected DPO. The held-out comparison had only 43 matched pairs. [Agent evaluation](docs/results/v1/README.md#agent-evaluation)
 
 Version **v1.0.0** closes the first research program. The repository publishes source code, tests, design documentation, and curated result summaries while keeping raw/restricted datasets, model weights, machine-specific receipts, and internal execution artifacts local.
 
