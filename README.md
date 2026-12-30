@@ -5,9 +5,9 @@
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Research status](https://img.shields.io/badge/research-v1%20closed-5B5BD6)](docs/results/v1/README.md)
 
-**Evidence-controlled research for reliable agentic advertising systems**
+AURORA-Ads separates two questions. Can a model predict conversions when labels arrive late? Can an agent execute a valid campaign action?
 
-AURORA-Ads is a research codebase for evaluating advertising decision systems under delayed outcomes, strict evidence boundaries, executable agent workflows, causal/off-policy analysis, and model-risk controls.
+On 286,467 final rows, logistic regression trained on mature labels achieved the lowest log loss of three models (0.251955 vs 0.254828 for the neural challenger). In the separate agent study, mean executable success was zero. A prespecified tie-break selected DPO. [Study results](docs/results/v1/RESULTS.csv)
 
 Version **v1.0.0** closes the first research program. The repository publishes source code, tests, design documentation, and curated result summaries while keeping raw/restricted datasets, model weights, machine-specific receipts, and internal execution artifacts local.
 
