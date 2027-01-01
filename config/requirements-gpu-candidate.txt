@@ -1,9 +1,9 @@
 # Install only after host memory and device admission; qualify before locking.
 # Torch CUDA12.8 wheel route is documented in the official previous-versions page.
-torch==2.15.0
+torch==2.16.0
 transformers==4.57.6
 trl==0.29.1
-peft==0.21.2
-accelerate==1.15.0
-bitsandbytes==0.50.2
+peft==0.22.0
+accelerate==1.16.0
+bitsandbytes==0.51.0
 xgboost==3.2.0
